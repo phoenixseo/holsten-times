@@ -48,6 +48,21 @@ jobs:
           done
           echo "Build complete."
 
+      - name: 🔎 Check analytics gate
+        run: |
+          id=$(grep -oE 'G-[A-Z0-9]{6,}' src/data/site.ts | head -1 || true)
+          if [ -z "$id" ]; then echo "Keine GA4-ID gesetzt – Gate uebersprungen."; exit 0; fi
+          echo "GA4-ID: $id"
+          fail=0
+          while IFS= read -r f; do
+            [ "$(grep -o "$id" "$f" | wc -l)" = "1" ] || { echo "$f: ID nicht genau 1x"; fail=1; }
+            [ "$(grep -o "consent', 'default'" "$f" | wc -l)" = "1" ] || { echo "$f: consent default nicht 1x"; fail=1; }
+            [ "$(grep -o '<script[^>]*src="https://www.googletagmanager' "$f" | wc -l)" = "0" ] || { echo "$f: statischer Google-Loader"; fail=1; }
+            [ "$(grep -o 'dropAnalyticsCookies' "$f" | wc -l)" -ge 2 ] || { echo "$f: Cookie-Aufraeumer fehlt"; fail=1; }
+            [ "$(grep -c 'GTM-' "$f" || true)" = "0" ] || { echo "$f: GTM- gefunden"; fail=1; }
+          done < <(find dist -name '*.html' -exec grep -l 'consent' {} +)
+          exit $fail
+
       - name: 🔑 Install deploy key
         run: |
           mkdir -p ~/.ssh

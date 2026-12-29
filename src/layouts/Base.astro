@@ -2,6 +2,7 @@
 import '@fontsource/anton';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import { ga4Id } from '../data/site';
 
 interface Props {
   title?: string;
@@ -36,6 +37,33 @@ const nav = [
   <meta property="og:url" content={canonical}>
   <meta property="og:locale" content="de_DE">
   <meta name="theme-color" content="#c31c1c">
+  {ga4Id && (
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem('ht-analytics') === 'granted'; } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: granted ? 'granted' : 'denied'
+        });
+        window.htAnalytics = function () {
+          if (window.htAnalyticsLoaded) return;
+          window.htAnalyticsLoaded = true;
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+          document.head.appendChild(s);
+        };
+        if (granted) window.htAnalytics();
+      })();
+    </script>
+  )}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -97,7 +125,14 @@ const nav = [
           <li><a class="hover:text-red" href="/impressum/">Impressum</a></li>
           <li><a class="hover:text-red" href="/datenschutz/">Datenschutz</a></li>
         </ul>
-        <p class="mt-5 text-xs text-paper/50">Keine Cookies, kein Tracking.</p>
+        {ga4Id ? (
+          <p class="mt-5 text-xs text-paper/50">
+            Tracking nur mit deiner Zustimmung.{' '}
+            <a class="underline hover:text-red" href="/datenschutz/#analytics" data-consent-open>Tracking-Einstellungen</a>
+          </p>
+        ) : (
+          <p class="mt-5 text-xs text-paper/50">Keine Cookies, kein Tracking.</p>
+        )}
       </div>
     </div>
     <div class="border-t border-paper/15">
@@ -107,5 +142,69 @@ const nav = [
       </div>
     </div>
   </footer>
+  {ga4Id && (
+    <div id="consent" class="consent" hidden role="region" aria-label="Tracking-Einstellungen">
+      <div class="consent-inner">
+        <div>
+          <p class="consent-title">Dürfen wir mitzählen?</p>
+          <p class="consent-text">
+            Diese Seite möchte mit Google Analytics sehen, wie viele Menschen sie erreichen. Das Skript lädt erst,
+            wenn du zustimmst – davor geht nichts an Google. <a href="/datenschutz/#analytics">Mehr dazu</a>
+          </p>
+        </div>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-ink" data-consent="granted">Ja, erlauben</button>
+          <button type="button" class="btn btn-line" data-consent="denied">Nein, danke</button>
+        </div>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var box = document.getElementById('consent');
+        if (!box) return;
+        var key = 'ht-analytics';
+        var stored = null;
+        try { stored = localStorage.getItem(key); } catch (e) {}
+        if (!stored) box.hidden = false;
+
+        function dropAnalyticsCookies() {
+          var host = location.hostname;
+          var parent = '.' + host.replace(/^www\./, '').split('.').slice(-2).join('.');
+          var targets = ['', '; domain=' + host, '; domain=' + parent];
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name !== '_ga' && !/^_ga_/.test(name) && name !== '_gid' && name !== '_gcl_au') return;
+            targets.forEach(function (d) {
+              document.cookie = name + '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT' + d;
+            });
+          });
+        }
+
+        if (stored === 'denied') dropAnalyticsCookies();
+
+        box.addEventListener('click', function (ev) {
+          var btn = ev.target.closest ? ev.target.closest('[data-consent]') : null;
+          if (!btn) return;
+          var choice = btn.getAttribute('data-consent');
+          try { localStorage.setItem(key, choice); } catch (e) {}
+          box.hidden = true;
+          if (choice === 'granted') {
+            if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted' });
+            if (typeof window.htAnalytics === 'function') window.htAnalytics();
+          } else {
+            dropAnalyticsCookies();
+            if (window.htAnalyticsLoaded) location.reload();
+          }
+        });
+
+        document.querySelectorAll('[data-consent-open]').forEach(function (el) {
+          el.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            box.hidden = false;
+          });
+        });
+      })();
+    </script>
+  )}
 </body>
 </html>

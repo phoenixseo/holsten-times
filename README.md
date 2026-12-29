@@ -35,10 +35,12 @@ npm run build    # → dist/ (9 Seiten + sitemap.xml + .htaccess)
 
 Node 22, Astro 6.1.4, Tailwind 4.2.2, Anton + Inter Variable (selbst gehostet, über `@fontsource`).
 
-## Datenschutz
+## Datenschutz und Analytics
 
-Kein Tracking, keine Cookies, keine Drittanbieter-Inhalte. Schriften kommen vom eigenen Server.
-Das steht so auch in `/datenschutz/` — wer das ändert, muss den Text dort anpassen.
+Ohne Zustimmung: keine Cookies, kein Tracking, keine Drittanbieter-Inhalte. Schriften kommen vom eigenen
+Server. Google Analytics 4 ist mit Consent-Gate vorbereitet (`ga4Id` in `src/data/site.ts`): leer = kein
+Tracking; mit `G-…` lädt gtag.js erst nach „Ja, erlauben“, Widerruf über „Tracking-Einstellungen“ im Footer.
+Der Abschnitt in `/datenschutz/` erscheint automatisch, sobald eine ID gesetzt ist.
 
 ## Deploy
 

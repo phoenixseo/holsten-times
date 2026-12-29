@@ -89,3 +89,6 @@ Mit freundlichen Grüßen
     text: `Die im vergangenen Jahr installierte Rauchabzugsanlage verursacht nach wie vor intensive Gerüche, die sich insbesondere in den wärmeren Monaten stark auf unsere Wohnung und die Straße auswirken. Das Öffnen der Fenster ist nur noch spät in der Nacht möglich – teilweise gar nicht.`,
   },
 ];
+
+/** GA4-Mess-ID fuer holsten-times.de (leer = kein Tracking, kein Banner). */
+export const ga4Id = '';

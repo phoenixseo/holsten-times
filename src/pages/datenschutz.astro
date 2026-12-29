@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { ga4Id } from '../data/site';
 ---
 
 <Base
   title="Datenschutz – Holsten-Times"
-  description="Datenschutzerklärung der Seite Holsten-Times: keine Cookies, kein Tracking, keine eingebetteten Drittinhalte."
+  description="Datenschutzerklärung der Seite Holsten-Times: Hosting, Kontakt, und Google Analytics 4 nur mit deiner Zustimmung."
 >
   <PageHeader kicker="Rechtliches" title="Datenschutz" />
 
@@ -28,12 +29,40 @@ import PageHeader from '../components/PageHeader.astro';
         gespeichert, wie es für den Betrieb und die Sicherheit erforderlich ist.
       </p>
 
-      <h2 class="display pt-4 text-2xl">3. Keine Cookies, kein Tracking</h2>
+      <h2 class="display pt-4 text-2xl">3. Cookies und Tracking</h2>
       <p>
-        Diese Website setzt keine Cookies. Es gibt keine Analyse- oder Tracking-Tools, keine Werbung und keine eingebetteten
-        Inhalte von Dritt-Anbietern (keine Karten, Videos oder externen Schriften). Die Schriften werden von unserem eigenen
-        Server geladen.
+        Ohne deine Zustimmung setzt diese Website keine Cookies und lädt keine Analyse-Skripte. Es gibt keine Werbung
+        und keine eingebetteten Inhalte von Drittanbietern (keine Karten, Videos oder externen Schriften). Die Schriften
+        werden von unserem eigenen Server geladen.
       </p>
+      {ga4Id && (
+        <>
+          <h2 id="analytics" class="display pt-4 text-2xl">Google Analytics 4 – nur mit deiner Zustimmung</h2>
+          <p>
+            Wenn du im Banner „Ja, erlauben“ wählst, laden wir Google Analytics 4, einen Analysedienst der Google Ireland
+            Limited, Gordon House, Barrow Street, Dublin 4, Irland (für Nutzer außerhalb von EU und EWR: Google LLC,
+            1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Erst mit deinem Klick wird das Skript geladen;
+            davor geht keine Anfrage an Google.
+          </p>
+          <p>
+            Google Analytics setzt Cookies (_ga und _ga_&lt;Mess-ID&gt;), um wiederkehrende Besuche zu erkennen, und
+            erfasst: gekürzte IP-Adresse, aufgerufene Seiten, Verweildauer, Gerät, Browser, Betriebssystem und den
+            ungefähren Standort (Stadt oder Land). Wir nutzen das nur, um zu sehen, wie viele Menschen die Seite
+            erreichen und welche Seiten gelesen werden – keine Werbung, kein Remarketing.
+          </p>
+          <p>
+            Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG (Telekommunikation-
+            Digitale-Dienste-Datenschutz-Gesetz). Du kannst die Einwilligung jederzeit widerrufen – über den Link
+            „Tracking-Einstellungen“ im Seitenfuß. Beim Widerruf werden die gesetzten Analyse-Cookies gelöscht und das
+            Skript nicht mehr geladen; die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.
+          </p>
+          <p>
+            Die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data
+            Privacy Framework (Google LLC ist zertifiziert) und ergänzend auf Standardvertragsklauseln. Google Analytics
+            speichert Ereignisdaten höchstens 14 Monate.
+          </p>
+        </>
+      )}
 
       <h2 class="display pt-4 text-2xl">4. Kontakt per E-Mail</h2>
       <p>
@@ -65,8 +94,8 @@ import PageHeader from '../components/PageHeader.astro';
       </p>
 
       <p class="pt-4 text-sm text-muted">
-        Grundlage: Datenschutzerklärung der früheren WordPress-Seite (eRecht24), angepasst auf diese rein statische Website
-        ohne Cookies, Formulare und Drittanbieter.
+        Grundlage: Datenschutzerklärung der früheren WordPress-Seite (eRecht24), angepasst auf diese statische Website
+        ohne Formulare und ohne Drittanbieter.
       </p>
     </div>
   </section>

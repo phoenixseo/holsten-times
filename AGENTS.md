@@ -70,6 +70,19 @@ Adressen am 29.12.2026 gegen luebeck.de/ebl.de/jan-lindenau.de geprüft (Stand i
 Flyer `Übler Geruch Petrikirchhof.pdf`, `qrcode.png`. Die Seiten-Impressum/Datenschutz-Texte sind
 gegenüber eRecht24 angepasst (statische Seite, keine Cookies).
 
+## Tracking (Google Analytics 4, nur mit Zustimmung)
+
+- `src/data/site.ts` → `ga4Id`: leer = kein Tracking, kein Banner. Ist eine `G-…` eingetragen, erscheint
+  im `<head>` das Consent-Gate (Default `denied`, **Null** Requests vor Zustimmung), unten der Banner
+  („Ja, erlauben“ / „Nein, danke“) und im Footer „Tracking-Einstellungen“ (Widerruf, löscht `_ga*`).
+- Consent wird in `localStorage['ht-analytics']` gespeichert. Kein GTM, kein gtag.js im HTML (lädt
+  erst per JS nach Zustimmung). Die Datenschutzseite blendet den GA4-Abschnitt passend zur gesetzten ID ein.
+- Deploy-Workflow prüft das Gate (`Check analytics gate`): ID genau 1× pro Seite, `consent default`
+  1×, kein statischer `googletagmanager`-Loader, `dropAnalyticsCookies` ≥ 2, kein `GTM-`.
+- Lokal getestet (headless Chromium, https mit Hostname holsten-times.de): ohne Wahl 0 Google-Requests;
+  erlaubt → gtag.js + 1 `collect` (`gcs=G101`); Reload 1 `page_view`; Widerruf → Cookies weg,
+  Reload 0 Requests; abgelehnt → 0 Requests auch nach Reload.
+
 ## Hinweise
 
 - Workspace: `workspaces/frank-holsten-times/`; `frank-` = Franks privates Projekt.
