@@ -1,0 +1,46 @@
+# Holsten-Times – statische Astro-Seite
+# Redirects aus der alten WordPress-Seite
+Options -Indexes
+DirectoryIndex index.html index.htm
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# www → ohne www
+RewriteCond %{HTTP_HOST} ^www\.holsten-times\.de$ [NC]
+RewriteRule ^(.*)$ https://holsten-times.de/$1 [R=301,L]
+
+# http → https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://holsten-times.de/$1 [R=301,L]
+
+# Alte WordPress-URLs → neue Seiten
+RewriteRule ^keinmief/?$ / [R=301,L]
+RewriteRule ^mief/?$ / [R=301,L]
+RewriteRule ^hanoi-flame-viel-rauch-um-nichts/?$ /chronik/ [R=301,L]
+RewriteRule ^petition/?$ /beschwerde/ [R=301,L]
+RewriteRule ^muellsituation-oft-erschreckend/?$ /muell/ [R=301,L]
+RewriteRule ^privacy-policy/?$ /datenschutz/ [R=301,L]
+RewriteRule ^category/blog/?$ /chronik/ [R=301,L]
+RewriteRule ^author/.*$ / [R=301,L]
+RewriteRule ^(umfrage|news-hub|blog|intl|was-gibt-es-neues|kein-zugriff|fck-afd|niewiederstill-csd-aktion-16-08|stadtentwicklung-holstenstrasse-plaene)/?$ / [R=301,L]
+
+# Trailing Slash für Seiten (nicht für Dateien mit Endung)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import protokoll from '../assets/protokoll.png';
+---
+
+<Base
+  title="Beweise sammeln – Holsten-Times #KeinMief"
+  description="Geruchsprotokoll, Fotos und Intensitäts-Skala: So dokumentierst du die Belästigung durch die Küchenabluft des Hanoi Flame."
+  section="beweise"
+>
+  <PageHeader
+    kicker="Beweise sammeln"
+    title="Behörden brauchen Beweise."
+    lead="Ein Geruchsprotokoll, Fotos und eine kurze, sachliche Beschreibung: Damit hat deine Beschwerde mehr Gewicht."
+  />
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <h2 class="display text-3xl sm:text-4xl">Das Geruchsprotokoll</h2>
+    <p class="mt-4 max-w-2xl text-[1.05rem]">
+      Eine einfache Tabelle mit <strong>Datum | Uhrzeit | Art des Geruchs | Intensität | Wetter/Wind</strong> genügt. Führe
+      das Protokoll über sieben Tage und hänge es der E-Mail ans Amt an. So könnte es aussehen:
+    </p>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[42rem] border-2 border-ink bg-card text-left text-[0.98rem]">
+        <thead class="bg-paper-2">
+          <tr class="border-b-2 border-ink">
+            <th class="px-3 py-2 font-bold">Datum</th>
+            <th class="px-3 py-2 font-bold">Uhrzeit</th>
+            <th class="px-3 py-2 font-bold">Art des Geruchs</th>
+            <th class="px-3 py-2 font-bold">Intensität</th>
+            <th class="px-3 py-2 font-bold">Wetter / Wind / Notizen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-line">
+            <td class="px-3 py-2">04.02.2026</td>
+            <td class="px-3 py-2">11:00</td>
+            <td class="px-3 py-2">Fettgeruch, verbrannt</td>
+            <td class="px-3 py-2">7</td>
+            <td class="px-3 py-2">windstill, Fenster kann nicht auf</td>
+          </tr>
+          <tr class="border-b border-line">
+            <td class="px-3 py-2">05.02.2026</td>
+            <td class="px-3 py-2">15:00</td>
+            <td class="px-3 py-2">ranziges Fett</td>
+            <td class="px-3 py-2">9</td>
+            <td class="px-3 py-2">leichter Wind vom Hof</td>
+          </tr>
+          <tr>
+            <td class="px-3 py-2">06.02.2026</td>
+            <td class="px-3 py-2">13:00</td>
+            <td class="px-3 py-2">Gewürze, Fett</td>
+            <td class="px-3 py-2">4</td>
+            <td class="px-3 py-2">bedeckt, kaum Geruch drinnen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-4">
+      <a class="btn btn-ink" href="/geruchsprotokoll.csv" download>Vorlage als CSV herunterladen</a>
+      <span class="text-sm text-muted">leere Tabelle für 7 Tage – oder selbst in Excel / LibreOffice anlegen</span>
+    </div>
+
+    <h3 class="display mt-12 text-2xl sm:text-3xl">So sah Franks Protokoll aus</h3>
+    <figure class="mt-4 max-w-3xl border-2 border-ink bg-card p-3">
+      <Image
+        src={protokoll}
+        alt="Tabelle „Protokoll für Geruchswahrnehmung“: Datum, Zeit von–bis, Beobachtungsort, Beschreibung des Geruchs, Geruchsintensität und Bemerkungen für die Tage 11. bis 25. April 2025"
+        widths={[640, 985]}
+        sizes="(min-width: 768px) 720px, 92vw"
+        class="h-auto w-full"
+      />
+      <figcaption class="mt-3 px-1 pb-1 text-sm text-muted">
+        Vom 11. bis 25. April 2025: an jedem der 15 Tage Geruch auffällig, Intensität 2 bis 3 (Skala 0–3). Das Protokoll ging
+        an die Behörden.
+      </figcaption>
+    </figure>
+
+    <h2 class="display mt-14 text-3xl sm:text-4xl">Fotos</h2>
+    <ul class="mt-4 max-w-2xl space-y-3 text-[1.05rem]">
+      <li class="flex gap-3"><span class="font-bold text-red">→</span> Wenn man Dunst oder Nebel sehen kann: <strong>Foto machen.</strong></li>
+      <li class="flex gap-3"><span class="font-bold text-red">→</span> Wenn sich ein Fettfilm auf einer Oberfläche bildet (z.&nbsp;B. Fenster): <strong>Foto machen.</strong></li>
+      <li class="flex gap-3"><span class="font-bold text-red">→</span> Dazu notieren: Datum, Uhrzeit, Ort und was zu sehen ist.</li>
+    </ul>
+
+    <h2 class="display mt-14 text-3xl sm:text-4xl">Die Intensitäts-Skala</h2>
+    <p class="mt-4 max-w-2xl text-[1.05rem]">
+      Die Skala kannst du selbst festlegen – wichtig ist, dass du sie in allen Einträgen gleich benutzt. Franks Protokoll
+      nutzt 0 bis 3:
+    </p>
+    <dl class="mt-5 grid gap-3 sm:grid-cols-4">
+      <div class="border-2 border-ink bg-card p-4">
+        <dt class="display text-3xl">0</dt>
+        <dd class="text-sm">kein Geruch</dd>
+      </div>
+      <div class="border-2 border-ink bg-card p-4">
+        <dt class="display text-3xl">1</dt>
+        <dd class="text-sm">schwacher Geruch</dd>
+      </div>
+      <div class="border-2 border-ink bg-card p-4">
+        <dt class="display text-3xl">2</dt>
+        <dd class="text-sm">deutlicher Geruch</dd>
+      </div>
+      <div class="border-2 border-ink bg-card p-4">
+        <dt class="display text-3xl">3</dt>
+        <dd class="text-sm">starker Geruch</dd>
+      </div>
+    </dl>
+
+    <div class="mt-12 flex flex-wrap gap-3 border-t-2 border-ink pt-8">
+      <a class="btn btn-red" href="/beschwerde/">Beschwerde schreiben</a>
+      <a class="btn btn-line" href="/aemter/">Ämter &amp; Adressen</a>
+    </div>
+  </section>
+</Base>

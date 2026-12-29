@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { aemter } from '../data/site';
+const all = aemter.map((a) => a.email).join(', ');
+---
+
+<Base
+  title="Ämter & Adressen – Holsten-Times #KeinMief"
+  description="An welche Ämter und Stellen du dich wegen der Küchenabluft des Hanoi Flame in der Holstenstraße wenden kannst – mit E-Mail-Adressen."
+  section="aemter"
+>
+  <PageHeader
+    kicker="Ämter & Adressen"
+    title="An wen du dich wenden kannst"
+    lead="Wende dich per Brief, E-Mail oder telefonisch an diese Stellen und weise auf die Beeinträchtigungen durch den Mief vom Hanoi Flame hin – und verlange eine Verbesserung der Situation."
+  />
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <p class="max-w-2xl text-[1.05rem]">
+      Je mehr Leute mitmachen und sich beschweren, desto schneller reagiert, wer zuständig ist. Hier sind die E-Mail-Adressen
+      der Stellen, an die man sich wenden kann:
+    </p>
+
+    <ul class="mt-9 grid gap-4 sm:grid-cols-2">
+      {aemter.map((a) => (
+        <li class="flex flex-col justify-between gap-4 border-2 border-ink bg-card p-5 md:p-6">
+          <div>
+            <div class="display text-2xl">{a.name}</div>
+            <div class="mt-2 break-all font-mono text-[1.02rem]">{a.email}</div>
+          </div>
+          <a class="btn btn-red self-start" href={`mailto:${a.email}`}>E-Mail schreiben</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <button type="button" class="btn btn-line" data-copy={all}>Alle Adressen kopieren</button>
+      <span class="text-sm text-muted">für eine Rundmail an alle sechs Stellen</span>
+    </div>
+    <p class="mt-4 text-sm text-muted">
+      Adressen von den offiziellen Seiten der Hansestadt Lübeck und der Entsorgungsbetriebe Lübeck, Stand 29.12.2026.
+    </p>
+
+    <div class="mt-12 grid gap-6 border-t-2 border-ink pt-8 md:grid-cols-2">
+      <div class="border-l-4 border-red pl-5">
+        <p class="font-bold">Bitte ruhig, sachlich und höflich ansprechen.</p>
+        <p class="mt-2 text-[1.02rem]">
+          Diese Ämter und Personen wollen helfen – dann erhält man auch eine ebensolche Antwort. Beschreibe kurz, wann du
+          welchen Geruch wahrnimmst und wie stark er dich beeinträchtigt.
+        </p>
+      </div>
+      <div class="border-l-4 border-ink pl-5">
+        <p class="font-bold">Den Tag #KeinMief nutzen.</p>
+        <p class="mt-2 text-[1.02rem]">
+          Wir schlagen vor, in allen Schreiben, E-Mails und Veröffentlichungen den Tag <strong>#KeinMief</strong> zu setzen,
+          um in eine gemeinsame Kerbe zu schlagen.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a class="btn btn-ink" href="/beschwerde/">Musterbriefe ansehen</a>
+      <a class="btn btn-line" href="/beweise/">Beweise sammeln</a>
+    </div>
+  </section>
+
+  <script>
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        /* weiter mit Fallback */
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.getAttribute('data-copy') || '');
+      btn.textContent = ok ? 'Kopiert ✓' : 'Kopieren fehlgeschlagen';
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 2500);
+    });
+  });
+</script>
+</Base>

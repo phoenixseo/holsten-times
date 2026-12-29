@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="Impressum – Holsten-Times" description="Impressum der Seite Holsten-Times (holsten-times.de).">
+  <PageHeader kicker="Rechtliches" title="Impressum" />
+
+  <section class="mx-auto max-w-3xl px-5 py-12 md:py-16">
+    <div class="prose-lt text-[1.05rem]">
+      <h2 class="display text-2xl">Angaben gemäß § 5 DDG</h2>
+      <p>
+        Frank Pfabigan<br>
+        Holstenstraße 9<br>
+        23552 Lübeck
+      </p>
+
+      <h2 class="display pt-4 text-2xl">Kontakt</h2>
+      <p>
+        Telefon: 0451 7020358<br>
+        E-Mail: <a href="mailto:info@holsten-times.de">info@holsten-times.de</a>
+      </p>
+
+      <h2 class="display pt-4 text-2xl">Redaktionell verantwortlich</h2>
+      <p>Frank Pfabigan, Holstenstraße 9, 23552 Lübeck</p>
+
+      <p class="pt-4 text-sm text-muted">
+        Diese Website ist eine private Initiative von Anwohnern der Holstenstraße und kein Angebot der Hansestadt Lübeck.
+        Impressums-Vorlage: eRecht24.
+      </p>
+    </div>
+  </section>
+</Base>

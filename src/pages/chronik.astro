@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import protokoll from '../assets/protokoll.png';
+
+const mail1 = `Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich bezüglich einer anhaltenden Belästigung durch fetthaltige Abluft des Restaurants „Hanoi Flame“ in der Holstenstraße 11, 23552 Lübeck beschweren.
+
+Seit Eröffnung 06.07.2024 fällt das Hanoi Flame vor allem durch seine dichten Rauchschwaden, die aus der nur in ca. 2 Meter Höhe errichteten Abluftanlage negativ auf. Als direkter Nachbar in der Holstenstraße 9, 23552 Lübeck kann man direkt beobachten, wie dichte Rauchschwaden mit übelriechendem Gemisch aus Abluft und Fett sich über den Petrikirchhof und die dieser Straße zugewandten Fenster ergießt.
+
+Schon beim Einbiegen in den Petrikirchhof, die von Touristen als Zugang zur Petrikirche genutzt wird, fällt der unangenehme Geruch auf. Dieser steigert sich bei Hochbetrieb im Restaurant bis auf Würgereiz.
+
+Die fein vernebelten Fettrückstände legen sich auf alle Oberflächen wie Fenster, Wäsche, Pflanzen und die Atemwege.
+
+Dieser Umstand ist nicht nur unangenehm, sondern führt auch zu folgenden Auswirkungen:
+• starke Beeinträchtigung der Lebensqualität
+• Geruchsbelästigung bis in die Wohnung hinein
+• Ablagerungen von Fett auf allen Oberflächen
+• Anlockung von Ungeziefer
+• ob Sommer oder Winter: Lüften führt nicht zu „frischer Luft“ sondern zu Mief
+• selbst Touristen auf dem Petrikirchhof fallen die Rauchschwaden und der unangenehme Geruch auf
+
+Besonders stark ist die Belastung während der Stoßzeiten des Restaurants. Geöffnet hat das Restaurant täglich von 11:30 bis 23:00 Uhr, seit dem 06.07.2024.
+
+Die Entlüftung des Restaurants befindet sich in einer Höhe knapp über Tür-Niveau (ca. 2,5 m). Die Fenster der Nachbarschaft und die zum Petrikirchhof angelegten Terrassen liegen darüber. Die übelriechende Abluft ergießt sich aus der Entlüftung und wabert über die Terrassen in und an alle Fenster.
+
+Ich bitte sie, dieser Angelegenheit nachzugehen und die Situation zu überprüfen. Ich bin mir sehr sicher, dass die genannten Fakten von Nachbarn im Petrikirchhof bestätigt werden.
+
+Für Rückfragen stehe ich ihnen gerne zur Verfügung.
+
+Mit freundlichen Grüßen
+/Frank Pfabigan
+Holstenstraße 9, 23552 Lübeck`;
+
+const mail2 = `Hallo an alle Beteiligten 🙂
+
+Ich danke Ihnen für Ihre Zeit und Ihren Einsatz bezüglich der Sache „Restaurant Hanoi Flame (Holstenstraße) Geruchsbelästigung“. Ich habe sehr wohl registriert, dass sich hier etwas getan hat; vielen Dank dafür.
+
+Leider muss ich Ihnen mitteilen, dass die getroffene Maßnahme, die „Abgase“ des Restaurants waagerecht weiter vom Gebäude weg zu entlassen, nicht viel gebracht hat.
+
+Nach wie vor wabern Ranzige-Fett-Wolken mit üblem Geruch an der Fassade des Wohnhauskomplexes hoch, dringen in Fenster ein und ergießen sich über Terrassen.
+
+Der Geruch ist teilweise nicht nur beissend und übelkeitserregend, sondern bringt auch Husten und Niesen als Reaktion hervor, was sich erst bessert, wenn man alle Fenster schließt.
+
+Die übelriechende Fettwolke ist auch immer eine Touristenattraktion. Sämtliche Besucher der Petrikirche kommen diesen Weg entlang und reagieren erschrocken, ungläubig oder einfach mit Ekel auf diese Ausdünstungen. Ich denke nicht, dass das ein guter Weg ist, bei Touristen ein gutes Bild von der Hansestadt Lübeck abzugeben.
+
+Ich kann nicht verstehen, warum die Ausdünstungen nicht via Blechrohr über Häuser hinweg entsorgt werden – auf Schornstein-Höhe – und mit einer entsprechenden Menge an Aktivkohle-Filtern neutralisiert werden.
+
+Ich wundere mich, dass es hierfür keine strengeren Vorgaben für die Eröffnung eines Gastrobetriebes inmitten einer Wohnlandschaft gibt.
+
+Ich möchte sie bitten, nach Lösungen zu suchen und diese permanente Geruchsbelästigung abzustellen.
+
+Mit freundlichen Grüßen
+/Frank Pfabigan`;
+---
+
+<Base
+  title="Chronik: Hanoi Flame – Viel Rauch um Nichts? | Holsten-Times"
+  description="Was seit der Eröffnung des Hanoi Flame im Juli 2024 in der Holstenstraße passiert ist – mit den E-Mails an die Behörden im Wortlaut."
+  section="chronik"
+>
+  <PageHeader
+    kicker="Chronik"
+    title="Hanoi Flame – viel Rauch um nichts?"
+    lead="Seit dem 6. Juli 2024 bläst die Küchenabluft des Asia-Restaurants in die Holstenstraße. Das ist seitdem passiert."
+  />
+
+  <article class="mx-auto max-w-3xl px-5 py-12 md:py-16">
+    <div class="prose-lt text-[1.08rem] leading-relaxed">
+      <p>
+        Seit Eröffnung des Hanoi Flame fällt das neue Asia-Restaurant die Anwohner in der näheren Umgebung in der
+        Holstenstraße durch tägliche Rauchschwaden ihrer Küchen-Entlüftungsanlage negativ auf.
+      </p>
+      <p>
+        Übelriechende Rauchschwaden ziehen aus der Entlüftung in ca. 2,20 m Bodenhöhe direkt in die im Sommer meist
+        geöffneten Fenster der Nachbarschaft und sorgen für schlechte Luft. Die Reaktionen sind Niesen und Husten. Im Rauch
+        sind Partikel von Fett (auch verbranntes Fett) und starke Gewürze.
+      </p>
+    </div>
+
+    <dl class="mt-8 grid gap-px border-2 border-ink bg-ink sm:grid-cols-2">
+      <div class="bg-card px-5 py-4"><dt class="text-xs font-bold uppercase tracking-[0.18em] text-muted">Restaurant</dt><dd class="mt-1 font-semibold">Hanoi Flame, Holstenstraße 11, 23552 Lübeck</dd></div>
+      <div class="bg-card px-5 py-4"><dt class="text-xs font-bold uppercase tracking-[0.18em] text-muted">Geöffnet</dt><dd class="mt-1 font-semibold">täglich 11:30 – 23:00 Uhr</dd></div>
+      <div class="bg-card px-5 py-4"><dt class="text-xs font-bold uppercase tracking-[0.18em] text-muted">In Betrieb seit</dt><dd class="mt-1 font-semibold">06.07.2024</dd></div>
+      <div class="bg-card px-5 py-4"><dt class="text-xs font-bold uppercase tracking-[0.18em] text-muted">Abluftöffnung</dt><dd class="mt-1 font-semibold">ca. 2,2 m über dem Boden, knapp über Türniveau</dd></div>
+    </dl>
+
+    <ol class="mt-12 space-y-12">
+      <li>
+        <div class="display text-2xl text-red">09.03.2025</div>
+        <h2 class="display mt-1 text-3xl">Meine 1. E-Mail ans Ordnungsamt Lübeck</h2>
+        <blockquote class="mt-4 whitespace-pre-line border-l-4 border-red bg-card p-5 text-[0.98rem] leading-relaxed">{mail1}</blockquote>
+        <p class="mt-4 text-[1.05rem]">
+          Auch das verlangte Geruchsprotokoll hatte ich ausgefüllt zurückgeschickt. Zusätzlich gingen weitere E-Mails mit
+          Informationen zu diesem Sachverhalt an verschiedene zuständige Stellen:
+        </p>
+        <ul class="mt-2 list-disc pl-6 text-[1.05rem]">
+          <li>Gesundheitsamt</li>
+          <li>Bauaufsicht</li>
+          <li>Gesundheitlicher Umweltschutz</li>
+          <li>Bürgermeister</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="display text-2xl text-red">April 2025</div>
+        <h2 class="display mt-1 text-3xl">Geruchsprotokoll über 15 Tage</h2>
+        <p class="mt-4 text-[1.05rem]">
+          Auf Anforderung der Behörden: Vom 11. bis 25. April 2025 täglich notiert, zu welchen Zeiten der Geruch auf der
+          Terrasse oder am Fenster wahrnehmbar war – an jedem Tag, mit Intensität 2 bis 3.
+        </p>
+        <figure class="mt-5 border-2 border-ink bg-card p-3">
+          <Image
+            src={protokoll}
+            alt="Tabelle „Protokoll für Geruchswahrnehmung“: Datum, Zeit von–bis, Beobachtungsort, Beschreibung des Geruchs, Geruchsintensität und Bemerkungen für die Tage 11. bis 25. April 2025"
+            widths={[640, 985]}
+            sizes="(min-width: 768px) 720px, 92vw"
+            class="h-auto w-full"
+          />
+          <figcaption class="mt-3 px-1 pb-1 text-sm text-muted">Protokoll für Geruchswahrnehmung, 11.–25.04.2025</figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <div class="display text-2xl text-red">Sommer 2025</div>
+        <h2 class="display mt-1 text-3xl">Gutachter vor Ort – und die Abluft wird umgelenkt</h2>
+        <p class="mt-4 text-[1.05rem]">
+          Dann gab es tatsächlich Bewegung. Es waren Gutachter vor Ort und es wurde an der Abluft-Anlage des Hanoi Flame
+          gearbeitet. Die Abgase werden seither waagerecht weiter vom Gebäude weg geleitet. Geholfen hat es nicht.
+        </p>
+      </li>
+
+      <li>
+        <div class="display text-2xl text-red">03.07.2025</div>
+        <h2 class="display mt-1 text-3xl">Zweite E-Mail an alle Beteiligten</h2>
+        <blockquote class="mt-4 whitespace-pre-line border-l-4 border-red bg-card p-5 text-[0.98rem] leading-relaxed">{mail2}</blockquote>
+      </li>
+
+      <li>
+        <div class="display text-2xl text-red">04.02.2026</div>
+        <h2 class="display mt-1 text-3xl">#KeinMief startet</h2>
+        <p class="mt-4 text-[1.05rem]">
+          Als nächsten Schritt habe ich diese Website als Infopoint für alle Bewohner der Holstenstraße ins Leben gerufen,
+          um auf das Problem aufmerksam zu machen und im zweiten Schritt mehr Mitstreiter zu gewinnen. Ich habe mit einigen
+          Nachbarn gesprochen; einige haben selbst auch Briefe oder Mails an Ämter geschickt, andere wissen nicht, wie sie
+          sich wehren sollen und wollen sich lieber einer vorbereiteten Sache „anschließen“.
+        </p>
+      </li>
+
+      <li>
+        <div class="display text-2xl text-red">Heute</div>
+        <h2 class="display mt-1 text-3xl">Am Ball bleiben</h2>
+        <p class="mt-4 text-[1.05rem]">
+          Aktueller Stand: Es weht immer noch ein modriger Wind. An manchen Tagen unerträglich. Die im Sommer typischerweise
+          geöffneten Fenster bleiben immer länger zu. Es geht ein gut Stück Lebensqualität verloren.
+        </p>
+      </li>
+    </ol>
+
+    <div class="mt-12 border-l-4 border-ink pl-5 text-[1.05rem]">
+      <p>
+        <strong>Bevor einer fragt:</strong> Ja, es gab direkte Gespräche mit dem Hanoi Flame, leider ohne Ergebnis. Und nein:
+        das ist nicht ausländerfeindlich. Ich und alle in der Holstenstraße heißen unsere neuen Nachbarn willkommen, aber
+        die permanenten Fettwolken sind wirklich übelriechend und vermiesen einen den Tag.
+      </p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3 border-t-2 border-ink pt-8">
+      <a class="btn btn-red" href="/beschwerde/">Beschwerde schreiben</a>
+      <a class="btn btn-line" href="/aemter/">Ämter &amp; Adressen</a>
+      <a class="btn btn-line" href="/beweise/">Beweise sammeln</a>
+    </div>
+  </article>
+</Base>

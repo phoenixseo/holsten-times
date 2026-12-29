@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+
+const mods = import.meta.glob('../assets/muell/*.jpg', { eager: true });
+const photos = Object.entries(mods)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, mod]) => (mod as { default: any }).default);
+---
+
+<Base
+  title="Müll am Petrikirchhof – Holsten-Times"
+  description="Die Müllsituation auf der Rückseite der Holstenstraße, am Petrikirchhof: überquellende Container, Müllsäcke und Fotos."
+>
+  <PageHeader
+    kicker="Nebenbei"
+    title="Müll am Petrikirchhof"
+    lead="Nicht der Mief, aber das zweite Dauerthema der Straße: An vielen Tagen sieht es auf der Rückseite der Holstenstraße aus wie auf einer Müllkippe."
+  />
+
+  <section class="mx-auto max-w-3xl px-5 py-12 md:py-16">
+    <div class="prose-lt text-[1.08rem] leading-relaxed">
+      <p>
+        An vielen, nicht allen Tagen sieht es auf der Rückseite der Holstenstraße, Petrikirchhof, aus wie auf einer
+        Müllkippe. Es sind viele zusätzliche Mülltonnen für die Gewerbetreibenden Hanoi Flame und den Bubbletea-Laden
+        hinzugekommen; trotzdem quellen diese über, mit übelriechenden Speiserückständen, Ölen, Fetten und anderen Dingen.
+      </p>
+      <p>
+        Darüber hinaus wurde beobachtet, wie große Müllsäcke vom anderen Asia-Imbiss Ecke Holsten-/Schmiedestraße hierhin
+        verfrachtet wurden. Das ganze ist ein Fest für Insekten, Ratten und Möwen, die sich darauf stürzen und die Tüten
+        manchmal aufreissen und über die gesamte Straße verteilen. Das ist wirklich kein schöner Anblick und es riecht
+        teilweise erbärmlich.
+      </p>
+      <p>
+        Vielleicht können sich alle Beteiligten mal zusammenreißen und den Müll ordnungsgemäß entsorgen. Und den umliegenden
+        Anwohnern auch Platz lassen für deren Müll. Die Touristen, die den Petrikirchhof entlang spazieren, um zum Eingang der
+        Petrikirche zu gelangen, denken sich sicher ihren Teil. Weder die Holstenstraße noch die Rückseite dieser –
+        Petrikirchhof – sind Müllhalden. Den Anwohnern missfällt diese Situation sehr deutlich.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+      {photos.map((p, i) => (
+        <figure class="overflow-hidden border-2 border-ink bg-card">
+          <Image
+            src={p}
+            alt={`Müllcontainer und Müllsäcke am Petrikirchhof – Foto ${i + 1}`}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 240px, (min-width: 640px) 45vw, 92vw"
+            class="h-72 w-full object-cover"
+          />
+        </figure>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-muted">Fotos aus dem Beitrag „Müllsituation oft erschreckend“ (September 2025).</p>
+
+    <div class="mt-10 flex flex-wrap gap-3 border-t-2 border-ink pt-8">
+      <a class="btn btn-red" href="mailto:entsorgungsbetriebe@ebl.de">Meldung an die Entsorgungsbetriebe</a>
+      <a class="btn btn-line" href="/aemter/">Alle Adressen</a>
+    </div>
+  </section>
+</Base>

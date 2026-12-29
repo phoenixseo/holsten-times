@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f0e4;
+  --color-paper-2: #e9e1cf;
+  --color-card: #fffdf8;
+  --color-ink: #14120e;
+  --color-muted: #5b5446;
+  --color-red: #c31c1c;
+  --color-red-dark: #8d1313;
+  --color-red-lt: #ff6a55;
+  --color-line: #dcd2bd;
+
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: var(--color-paper);
+  }
+  h1, h2, h3, h4, p, li, a, td, th, summary {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+  }
+  .kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-red);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.25rem;
+    padding: 0.95rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    border: 2px solid var(--color-ink);
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .btn-red {
+    background: var(--color-red);
+    border-color: var(--color-red);
+    color: #fff;
+  }
+  .btn-red:hover {
+    background: var(--color-red-dark);
+    border-color: var(--color-red-dark);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ink:hover {
+    background: #2c281f;
+    border-color: #2c281f;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-light {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
+  }
+  .btn-light:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .prose-lt > * + * {
+    margin-top: 1rem;
+  }
+  .prose-lt a {
+    color: var(--color-red-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

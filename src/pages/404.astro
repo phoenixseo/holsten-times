@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="Seite nicht gefunden – Holsten-Times" description="Diese Seite gibt es nicht.">
+  <PageHeader kicker="404" title="Die Seite gibt es nicht." lead="Vielleicht suchst du eine dieser Seiten:" />
+  <section class="mx-auto max-w-3xl px-5 py-12">
+    <ul class="space-y-3 text-[1.1rem]">
+      <li><a class="font-semibold text-red-dark underline underline-offset-4" href="/">Startseite: #KeinMief</a></li>
+      <li><a class="font-semibold text-red-dark underline underline-offset-4" href="/beschwerde/">Beschwerde schreiben</a></li>
+      <li><a class="font-semibold text-red-dark underline underline-offset-4" href="/aemter/">Ämter &amp; Adressen</a></li>
+      <li><a class="font-semibold text-red-dark underline underline-offset-4" href="/beweise/">Beweise sammeln</a></li>
+      <li><a class="font-semibold text-red-dark underline underline-offset-4" href="/chronik/">Chronik</a></li>
+    </ul>
+  </section>
+</Base>
