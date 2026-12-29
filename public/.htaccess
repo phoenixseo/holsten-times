@@ -9,6 +9,7 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /
 
+
 # www → ohne www
 RewriteCond %{HTTP_HOST} ^www\.holsten-times\.de$ [NC]
 RewriteRule ^(.*)$ https://holsten-times.de/$1 [R=301,L]
