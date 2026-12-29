@@ -91,4 +91,4 @@ Mit freundlichen Grüßen
 ];
 
 /** GA4-Mess-ID fuer holsten-times.de (leer = kein Tracking, kein Banner). */
-export const ga4Id = '';
+export const ga4Id = 'G-GPE161CDEQ';
